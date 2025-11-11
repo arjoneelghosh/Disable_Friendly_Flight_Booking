@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Input Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        .test-box {
+            background: #16213e;
+            border: 2px solid #0f3460;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #c23b50;
+        }
+        button.success {
+            background: #28a745;
+        }
+        button.success:hover {
+            background: #218838;
+        }
+        .result {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            min-height: 60px;
+        }
+        .error {
+            background: #e94560;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success-msg {
+            background: #28a745;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        h1 { color: #e94560; }
+        h2 { color: #4ecca3; }
+        .status { 
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+        .status.pass { background: #28a745; }
+        .status.fail { background: #e94560; }
+    </style>
+</head>
+<body>
+    <h1>🎤 Voice Input Diagnostic Test</h1>
+    
+    <div class="test-box">
+        <h2>Test 1: Browser Support <span id="test1-status" class="status"></span></h2>
+        <button onclick="test1()">Run Test 1</button>
+        <div id="test1-result" class="result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 2: Microphone Access <span id="test2-status" class="status"></span></h2>
+        <button onclick="test2()">Run Test 2</button>
+        <div id="test2-result" class="result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 3: Internet Connection <span id="test3-status" class="status"></span></h2>
+        <button onclick="test3()">Run Test 3</button>
+        <div id="test3-result" class="result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 4: Speech Recognition <span id="test4-status" class="status"></span></h2>
+        <button onclick="startRecognition()" id="startBtn">Start Listening</button>
+        <button onclick="stopRecognition()" id="stopBtn" style="display:none;" class="success">Stop Listening</button>
+        <div id="test4-result" class="result"></div>
+    </div>
+
+    <script>
+        let recognition = null;
+
+        function test1() {
+            const result = document.getElementById('test1-result');
+            const status = document.getElementById('test1-status');
+            
+            const hasWebkitSpeech = 'webkitSpeechRecognition' in window;
+            const hasSpeech = 'SpeechRecognition' in window;
+            
+            if (hasWebkitSpeech || hasSpeech) {
+                result.innerHTML = `
+                    <div class="success-msg">
+                        ✅ SUCCESS: Speech Recognition API is available<br>
+                        Browser: ${navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Edge') ? 'Edge' : 'Other'}<br>
+                        API: ${hasWebkitSpeech ? 'webkitSpeechRecognition' : 'SpeechRecognition'}
+                    </div>
+                `;
+                status.textContent = 'PASS';
+                status.className = 'status pass';
+            } else {
+                result.innerHTML = `
+                    <div class="error">
+                        ❌ FAIL: Speech Recognition not supported<br>
+                        Please use Chrome, Edge, or Safari<br>
+                        Current: ${navigator.userAgent}
+                    </div>
+                `;
+                status.textContent = 'FAIL';
+                status.className = 'status fail';
+            }
+        }
+
+        async function test2() {
+            const result = document.getElementById('test2-result');
+            const status = document.getElementById('test2-status');
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // Get microphone info
+                const tracks = stream.getAudioTracks();
+                const micLabel = tracks[0].label || 'Default Microphone';
+                
+                result.innerHTML = `
+                    <div class="success-msg">
+                        ✅ SUCCESS: Microphone access granted<br>
+                        Device: ${micLabel}<br>
+                        Status: Active
+                    </div>
+                `;
+                status.textContent = 'PASS';
+                status.className = 'status pass';
+                
+                // Stop the stream
+                stream.getTracks().forEach(track => track.stop());
+            } catch (err) {
+                result.innerHTML = `
+                    <div class="error">
+                        ❌ FAIL: ${err.name}<br>
+                        ${err.message}<br><br>
+                        <strong>Fix:</strong><br>
+                        1. Click the lock icon in the address bar<br>
+                        2. Set Microphone to "Allow"<br>
+                        3. Refresh and try again
+                    </div>
+                `;
+                status.textContent = 'FAIL';
+                status.className = 'status fail';
+            }
+        }
+
+        async function test3() {
+            const result = document.getElementById('test3-result');
+            const status = document.getElementById('test3-status');
+            
+            try {
+                const response = await fetch('https://www.google.com', { mode: 'no-cors' });
+                result.innerHTML = `
+                    <div class="success-msg">
+                        ✅ SUCCESS: Internet connection active<br>
+                        Note: Web Speech API requires internet to process speech
+                    </div>
+                `;
+                status.textContent = 'PASS';
+                status.className = 'status pass';
+            } catch (err) {
+                result.innerHTML = `
+                    <div class="error">
+                        ❌ FAIL: No internet connection<br>
+                        ${err.message}<br><br>
+                        <strong>Fix:</strong> Connect to the internet and try again
+                    </div>
+                `;
+                status.textContent = 'FAIL';
+                status.className = 'status fail';
+            }
+        }
+
+        function startRecognition() {
+            const result = document.getElementById('test4-result');
+            const status = document.getElementById('test4-status');
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            
+            try {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = () => {
+                    result.innerHTML = `
+                        <div class="success-msg">
+                            🎤 Listening... Speak now!<br>
+                            <small>Your speech will appear below</small>
+                        </div>
+                    `;
+                    startBtn.style.display = 'none';
+                    stopBtn.style.display = 'inline-block';
+                    status.textContent = 'LISTENING';
+                    status.className = 'status pass';
+                };
+                
+                recognition.onresult = (event) => {
+                    const transcript = Array.from(event.results)
+                        .map(result => result[0].transcript)
+                        .join('');
+                    
+                    result.innerHTML = `
+                        <div class="success-msg">
+                            🎤 Listening...<br><br>
+                            <strong>You said:</strong><br>
+                            ${transcript}
+                        </div>
+                    `;
+                };
+                
+                recognition.onerror = (event) => {
+                    let errorMsg = 'Unknown error';
+                    let fix = '';
+                    
+                    switch (event.error) {
+                        case 'network':
+                            errorMsg = 'Network error';
+                            fix = 'Check your internet connection. Speech Recognition requires internet to process speech.';
+                            break;
+                        case 'not-allowed':
+                            errorMsg = 'Permission denied';
+                            fix = 'Click the lock icon in address bar and allow microphone access.';
+                            break;
+                        case 'no-speech':
+                            errorMsg = 'No speech detected';
+                            fix = 'Make sure your microphone is working and speak louder.';
+                            break;
+                        case 'audio-capture':
+                            errorMsg = 'No microphone found';
+                            fix = 'Connect a microphone and refresh the page.';
+                            break;
+                        default:
+                            errorMsg = event.error;
+                            fix = 'Unknown issue. Try refreshing the page.';
+                    }
+                    
+                    result.innerHTML = `
+                        <div class="error">
+                            ❌ ERROR: ${errorMsg}<br><br>
+                            <strong>Fix:</strong> ${fix}
+                        </div>
+                    `;
+                    status.textContent = 'FAIL';
+                    status.className = 'status fail';
+                    startBtn.style.display = 'inline-block';
+                    stopBtn.style.display = 'none';
+                };
+                
+                recognition.onend = () => {
+                    startBtn.style.display = 'inline-block';
+                    stopBtn.style.display = 'none';
+                };
+                
+                recognition.start();
+            } catch (err) {
+                result.innerHTML = `
+                    <div class="error">
+                        ❌ ERROR: ${err.message}<br>
+                        Failed to start speech recognition
+                    </div>
+                `;
+                status.textContent = 'FAIL';
+                status.className = 'status fail';
+            }
+        }
+
+        function stopRecognition() {
+            if (recognition) {
+                recognition.stop();
+            }
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('stopBtn').style.display = 'none';
+        }
+
+        // Run Test 1 automatically
+        window.onload = () => {
+            test1();
+        };
+    </script>
+</body>
+</html>

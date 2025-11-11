@@ -1,0 +1,94 @@
+{
+  "data": [
+    {
+      "id": "1",
+      "price": {
+        "total": "21500",
+        "currency": "INR"
+      },
+      "itineraries": [
+        {
+          "segments": [
+            {
+              "departure": {
+                "iataCode": "DEL",
+                "at": "2025-10-30T10:00:00"
+              },
+              "arrival": {
+                "iataCode": "DXB",
+                "at": "2025-10-30T12:30:00"
+              },
+              "carrierCode": "6E",
+              "number": "1234",
+              "aircraft": {
+                "code": "320"
+              },
+              "duration": "PT3H30M"
+            }
+          ]
+        }
+      ],
+      "validatingAirlineCodes": ["6E"]
+    },
+    {
+      "id": "2",
+      "price": {
+        "total": "23800",
+        "currency": "INR"
+      },
+      "itineraries": [
+        {
+          "segments": [
+            {
+              "departure": {
+                "iataCode": "DEL",
+                "at": "2025-10-30T14:00:00"
+              },
+              "arrival": {
+                "iataCode": "DXB",
+                "at": "2025-10-30T16:45:00"
+              },
+              "carrierCode": "AI",
+              "number": "995",
+              "aircraft": {
+                "code": "787"
+              },
+              "duration": "PT3H45M"
+            }
+          ]
+        }
+      ],
+      "validatingAirlineCodes": ["AI"]
+    },
+    {
+      "id": "3",
+      "price": {
+        "total": "25200",
+        "currency": "INR"
+      },
+      "itineraries": [
+        {
+          "segments": [
+            {
+              "departure": {
+                "iataCode": "DEL",
+                "at": "2025-10-30T18:30:00"
+              },
+              "arrival": {
+                "iataCode": "DXB",
+                "at": "2025-10-30T21:00:00"
+              },
+              "carrierCode": "EK",
+              "number": "512",
+              "aircraft": {
+                "code": "77W"
+              },
+              "duration": "PT3H30M"
+            }
+          ]
+        }
+      ],
+      "validatingAirlineCodes": ["EK"]
+    }
+  ]
+}

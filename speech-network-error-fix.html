@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Recognition Network Error - Diagnostic</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            line-height: 1.6;
+        }
+        h1 { color: #e94560; margin-bottom: 30px; }
+        h2 { color: #4ecca3; margin-top: 30px; }
+        .info-box {
+            background: #0f3460;
+            border-left: 4px solid #e94560;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success-box {
+            background: #1e4d2b;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning-box {
+            background: #4d3e1e;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 10px 5px;
+            font-weight: bold;
+        }
+        button:hover { background: #c23b50; }
+        button:disabled { 
+            background: #666; 
+            cursor: not-allowed; 
+        }
+        code {
+            background: #1a1a2e;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #4ecca3;
+        }
+        .step {
+            background: #16213e;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 1px solid #0f3460;
+        }
+        .step-number {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔴 "Network Error" - The Real Cause</h1>
+
+    <div class="warning-box">
+        <h3>⚠️ Important: The "network" error is misleading!</h3>
+        <p>The Web Speech API throws a "network" error for <strong>multiple reasons</strong>, not just internet issues. Most commonly, it's actually about:</p>
+        <ul>
+            <li><strong>Google's Speech API servers being temporarily unavailable</strong></li>
+            <li><strong>CORS/Security restrictions in Chrome</strong></li>
+            <li><strong>The API service being rate-limited or blocked</strong></li>
+            <li><strong>Regional restrictions or firewall rules</strong></li>
+        </ul>
+    </div>
+
+    <h2>🔍 What the "network" error ACTUALLY means:</h2>
+
+    <div class="info-box">
+        <h3>1. Google's Cloud Speech-to-Text API Status</h3>
+        <p>The Web Speech API uses Google's cloud servers. If their service is down or unreachable, you get "network" error.</p>
+        <p><strong>Test:</strong> Try opening this URL in a new tab:</p>
+        <p><code>https://www.google.com/speech-api/</code></p>
+        <p>If it doesn't load or shows errors, that's your problem.</p>
+    </div>
+
+    <div class="info-box">
+        <h3>2. Browser Configuration Issue</h3>
+        <p>Chrome sometimes blocks speech recognition for security reasons.</p>
+        <p><strong>Check Chrome flags:</strong></p>
+        <ol>
+            <li>Open: <code>chrome://flags</code></li>
+            <li>Search: "speech"</li>
+            <li>Look for: "Enable experimental web platform features"</li>
+            <li>Make sure it's not set to "Disabled"</li>
+        </ol>
+    </div>
+
+    <div class="info-box">
+        <h3>3. Antivirus/Firewall Blocking</h3>
+        <p>Some security software blocks WebRTC or speech recognition APIs.</p>
+        <p><strong>Common culprits:</strong></p>
+        <ul>
+            <li>Windows Defender Firewall (public network mode)</li>
+            <li>Norton/McAfee antivirus</li>
+            <li>Corporate firewalls</li>
+            <li>VPN software</li>
+        </ul>
+    </div>
+
+    <h2>✅ Quick Fixes (Try in Order):</h2>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Restart your browser completely</strong>
+        <p>Close ALL Chrome windows (check Task Manager), then reopen.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Try a different browser</strong>
+        <button onclick="window.open('microsoft-edge:' + location.href)">Open in Edge</button>
+        <p>Edge uses the same API but different security policies.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Clear browser cache</strong>
+        <p>Press <code>Ctrl+Shift+Delete</code> → Clear cached images and files → Clear data</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <strong>Check Windows microphone privacy settings</strong>
+        <p>Windows Settings → Privacy & Security → Microphone → Make sure "Let apps access your microphone" is ON</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <strong>Try a simple speech test on Google</strong>
+        <button onclick="window.open('https://www.google.com/?q=test')">Open Google Search</button>
+        <p>Click the microphone icon in Google search box. If that doesn't work either, it's a system-wide issue.</p>
+    </div>
+
+    <h2>🧪 Alternative Solution: Use a Different Speech API</h2>
+
+    <div class="warning-box">
+        <h3>Since Web Speech API is unreliable, here are alternatives:</h3>
+        
+        <h4>Option 1: Browser's Built-in Voice Input</h4>
+        <p>Use the browser's native voice input (keyboard mic button).</p>
+        
+        <h4>Option 2: External Speech-to-Text Service</h4>
+        <ul>
+            <li><strong>Azure Speech Services</strong> - Microsoft's API (more reliable)</li>
+            <li><strong>Google Cloud Speech-to-Text</strong> - Paid but stable</li>
+            <li><strong>AssemblyAI</strong> - Modern alternative</li>
+        </ul>
+        
+        <h4>Option 3: Make Voice Optional</h4>
+        <p>Since voice is for accessibility, keep text input as primary method.</p>
+    </div>
+
+    <h2>🎯 For Your FlightFinder App:</h2>
+
+    <div class="success-box">
+        <h3>Recommended Approach:</h3>
+        <ol>
+            <li><strong>Keep voice input as an OPTIONAL feature</strong> - Don't block users if it fails</li>
+            <li><strong>Show a clear fallback message:</strong> "Voice input unavailable - please type instead"</li>
+            <li><strong>Add a "Test Voice" button</strong> that checks if API is working before user tries to use it</li>
+            <li><strong>Consider using Azure Speech</strong> if you need reliable voice recognition</li>
+        </ol>
+        
+        <p><strong>Good news:</strong> Your other modules (chat, trips, auth) are working perfectly! Voice is the only issue, and it's a known limitation of Web Speech API.</p>
+    </div>
+
+    <h2>🔧 I can help you implement one of these fixes:</h2>
+    
+    <div class="step">
+        <strong>Option A:</strong> Add a graceful fallback that hides voice button if API doesn't work
+    </div>
+    
+    <div class="step">
+        <strong>Option B:</strong> Integrate Azure Speech Services (requires API key but very reliable)
+    </div>
+    
+    <div class="step">
+        <strong>Option C:</strong> Show voice as "experimental feature" with clear error messages
+    </div>
+
+    <h2>📊 Current Status Check:</h2>
+    
+    <div id="status-check" class="info-box">
+        <p>Running diagnostic...</p>
+    </div>
+
+    <script>
+        window.onload = async () => {
+            const statusDiv = document.getElementById('status-check');
+            let html = '<h3>System Status:</h3><ul>';
+            
+            // Check 1: Browser support
+            const hasAPI = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+            html += `<li>${hasAPI ? '✅' : '❌'} Web Speech API: ${hasAPI ? 'Supported' : 'Not supported'}</li>`;
+            
+            // Check 2: HTTPS or localhost
+            const isSecure = location.protocol === 'https:' || location.hostname === 'localhost';
+            html += `<li>${isSecure ? '✅' : '⚠️'} Secure context: ${location.protocol}</li>`;
+            
+            // Check 3: Browser type
+            const isChrome = /Chrome/.test(navigator.userAgent);
+            const isEdge = /Edg/.test(navigator.userAgent);
+            html += `<li>${isChrome || isEdge ? '✅' : '⚠️'} Browser: ${navigator.userAgent.split(' ').slice(-1)[0]}</li>`;
+            
+            // Check 4: Online status
+            html += `<li>${navigator.onLine ? '✅' : '❌'} Internet: ${navigator.onLine ? 'Connected' : 'Offline'}</li>`;
+            
+            // Check 5: Try to access microphone
+            try {
+                await navigator.mediaDevices.getUserMedia({ audio: true });
+                html += '<li>✅ Microphone: Access granted</li>';
+            } catch (err) {
+                html += `<li>❌ Microphone: ${err.name} - ${err.message}</li>`;
+            }
+            
+            html += '</ul>';
+            
+            if (!hasAPI || !isChrome && !isEdge) {
+                html += '<p><strong>⚠️ Your browser may not fully support Web Speech API.</strong></p>';
+            }
+            
+            html += '<p><strong>Conclusion:</strong> If all checks pass but you still get "network" error, it\'s likely Google\'s Speech API servers are temporarily unavailable or blocked by your network/firewall.</p>';
+            
+            statusDiv.innerHTML = html;
+        };
+    </script>
+</body>
+</html>
