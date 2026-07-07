@@ -4,13 +4,13 @@ AI-powered flight booking system with adaptive UI for Deaf, Blind, Mute, and Nor
 
 ## Features
 
-- 🎯 **Role-Adaptive UI**: Customized interface for different accessibility needs
-- 🤖 **GPT-4.1 Agent**: Powered by OpenRouter for intelligent flight searches
-- ✈️ **Amadeus Integration**: Real-time flight search using Amadeus API
-- 📸 **ASL Camera**: Simplified webcam integration for deaf/mute users
-- 🎤 **Voice Input**: Voice-to-text for blind users
-- 📊 **Trip History**: Persistent storage of all searches and bookings
-- 🎨 **Dark Theme**: Modern violet-themed UI with accessibility features
+-  **Role-Adaptive UI**: Customized interface for different accessibility needs
+-  **GPT-4.1 Agent**: Powered by OpenRouter for intelligent flight searches
+-  **Amadeus Integration**: Real-time flight search using Amadeus API
+-  **ASL Camera**: Simplified webcam integration for deaf/mute users
+-  **Voice Input**: Voice-to-text for blind users
+-  **Trip History**: Persistent storage of all searches and bookings
+-  **Dark Theme**: Modern violet-themed UI with accessibility features
 
 ## Architecture
 
@@ -149,6 +149,3 @@ See `.env.example` for required environment variables.
 - bcrypt
 - httpx
 
-## License
-
-MIT
